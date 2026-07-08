@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Show the challenge-level image (e.g. Birdhouse visual) -->
+{% if stage.image %}
+<div class="challenge-image-wrapper">
+    <img src="{{ url_for('static', filename='images/' + stage.image) }}" alt="Challenge Image" class="step-image">
+</div>
+{% endif %}
+
+<h2>{{ stage.title }}</h2>
+<p>{{ stage.description }}</p>
+
+<h3>Steps</h3>
+
+<form method="POST" action="{{ url_for('complete_smartplay_stage', challenge_id=stage.challenge_id, level=stage.level) }}">
+    <ol class="step-list">
+        {% for part in stage.parts %}
+        <li>
+            {% for img in part.images %}
+            <img src="{{ url_for('static', filename='images/' + img) }}" alt="Step Image" class="step-image">
+            {% endfor %}
+            <label class="step-label">
+                Step {{ part.step_number }}: {{ part.description }}
+            </label>
+        </li>
+        {% endfor %}
+    </ol>
+
+    <button type="submit" class="full-width-button">Complete Challenge</button>
+</form>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

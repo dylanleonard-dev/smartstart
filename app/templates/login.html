@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Main wrapper div for styling the login page layout -->
+<div class="auth-page">
+
+  <!-- Logo displayed at the top of the login form -->
+  <img src="{{ url_for('static', filename='images/Logo.jpg') }}" alt="SmartStart Logo" class="logo-center">
+
+  <!-- Main heading for the login form -->
+  <h2 class="auth-heading">SmartStart Login</h2>
+
+  <!-- Check if any flash messages have been sent -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <!-- If there are messages, show them here -->
+      <div class="form-error flash-message">
+        {% for message in messages %}
+          {{ message }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Login form starts here -->
+  <form action="" method="post" novalidate class="auth-form">
+      {{ form.hidden_tag() }}
+      {# hidden_tag() includes CSRF protection and any hidden fields Flask-WTF needs #}
+
+      <!--  field for the Username detaisl to be input -->
+      <div class="input-group">
+          {{ form.username.label }}  {# "Username" label #}
+          {{ form.username(class="input-field") }}  {# Input box with custom class #}
+          {% for error in form.username.errors %}
+              <span class="form-error">{{ error }}</span>  {# Show validation errors if any #}
+          {% endfor %}
+      </div>
+
+      <!-- Password input field -->
+      <div class="input-group">
+          {{ form.password.label }}
+          {{ form.password(class="input-field") }}
+          {% for error in form.password.errors %}
+              <span class="form-error">{{ error }}</span>
+          {% endfor %}
+      </div>
+
+      <!-- "Remember Me" checkbox -->
+      <div class="remember-me">
+          {{ form.remember_me() }} {{ form.remember_me.label }}
+      </div>
+
+      <!-- Submit button (Login) -->
+      {{ form.submit(class="form-button") }}
+
+      <!-- Link for new users to register -->
+      <p class="form-footer">
+          New User? <a href="{{ url_for('register') }}">Sign up here</a>
+      </p>
+  </form>
+</div>
+
+<!-- Footer banner image reused from the main site layout -->
+<div class="footer-banner">
+<img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+{% endblock %}

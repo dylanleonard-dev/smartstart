@@ -1,0 +1,1014 @@
+/* ========== GLOBAL STYLES ========== */
+/* Reset margin, padding, and box sizing for consistency across browsers */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Set global body styling: background color, padding, and font */
+body {
+    background-color: #eaeaea;
+    margin: 0;
+    padding: 20px 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* --- LANDING PAGE STYLING --- */
+/* Center all content vertically and horizontally on landing page */
+.landing-page {
+    position: relative;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 80px; /* extra bottom space to push footer down */
+    height: 100%;
+}
+
+/* Main heading on landing page (SmartStart title) */
+.landing-page h2 {
+    font-size: 28px;
+    color: #007d84;
+    margin-bottom: 10px;
+}
+
+/* Smaller subtitle text below the main title */
+.subtitle {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+/* Center the logo image nicely */
+.logo-center {
+    width: 220px;
+    max-width: 80%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Big call-to-action button (Login/Signup) floating over the logo */
+.cta-button {
+    position: absolute;
+    top: 58%; /* position it lower middle over S logo */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007d84;
+    color: white;
+    padding: 12px 36px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    z-index: 2;
+    transition: background-color 0.3s ease;
+}
+
+/* Button hover effect: turn orange when hovered */
+.cta-button:hover {
+    background-color: #ff7f00;
+}
+
+/* Phone frame styling to simulate a mobile app feel */
+.phone-frame {
+    width: 412px;
+    height: 100vh;
+    margin: 0 auto;
+    background-color: white;
+    border-left: 10px solid #333;
+    border-right: 10px solid #333;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Hide ugly scrollbars inside phone frame */
+.phone-frame::-webkit-scrollbar {
+    display: none;
+}
+
+/* Default margins for all main headings and paragraphs */
+h1, p {
+    margin-left: 8px;
+}
+
+/* --- AUTH PAGES STYLING --- */
+/* Center everything on login/register pages */
+.auth-page {
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Login/Register heading */
+.auth-heading {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #007d84;
+}
+
+/* Form container */
+.auth-form {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Input wrapper for spacing and alignment */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Labels above form inputs */
+.input-group label {
+    font-size: 14px;
+    color: #333;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Input fields styling */
+.input-field {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: #e6f7f7;
+    font-size: 14px;
+}
+
+/* Main submit buttons for forms */
+.form-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #007d84;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Button hover: turn orange */
+.form-button:hover {
+    background-color: #ff7f00;
+}
+
+/* Error message styling for forms */
+.form-error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* 'Remember me' small text under login forms */
+.remember-me {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Footer section under form (e.g., already have account?) */
+.form-footer {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Flash messages (e.g., wrong password) */
+.flash-message {
+    background-color: #ffe5e5;
+    color: #b10000;
+    padding: 10px 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ========== NAVIGATION BAR ========== */
+/* Main sticky bottom navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #D9D9D9;
+    padding: 10px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 15px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Navbar links (icons + text) */
+.navbar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 12px;
+}
+
+/* Highlight nav links on hover */
+.navbar a:hover {
+    background-color: #ff7f00;
+    color: #fff;
+}
+
+/* Size of nav icons */
+.nav-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 5px;
+    object-fit: contain;
+}
+
+/* ========== STATUS BAR & HEADER ========== */
+/* Fake mobile status bar at the top */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 12px;
+    font-size: 12px;
+    background-color: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Icons inside status bar */
+.status-icon {
+    width: 20px;
+    height: 10px;
+}
+
+/* Top header with logo and profile */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Profile pic dropdown menu wrapper */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Profile image inside header */
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* Hidden dropdown content */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 45px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 10px;
+    min-width: 120px;
+    z-index: 1000;
+}
+
+/* Dropdown links */
+.dropdown-content a {
+    display: block;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+/* Hover effect for dropdown links */
+.dropdown-content a:hover {
+    background-color: #f2f2f2;
+}
+
+/* Show dropdown when profile is hovered */
+.profile-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* ========== SEARCH BAR ========== */
+/* Search bar under header - rounded, colorful for visual pop */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #007d84;
+    padding: 8px 12px;
+    border-radius: 20px;
+    margin: 15px 0;
+}
+
+/* Text input inside search bar - blend into background */
+.search-bar input {
+    border: none;
+    background: none;
+    color: white;
+    font-size: 14px;
+    flex: 1;
+    outline: none;
+    padding: 5px;
+}
+
+/* Icons inside search bar (search + filter) */
+.search-icon, .filter-icon {
+    width: 20px;
+    height: 20px;
+    margin: 0 5px;
+}
+
+/* ========== PROJECTS GRID ========== */
+/* Soft grid layout for projects - 2 per row */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 10px 12px;
+    margin-top: 20px; /* keeps good spacing after nav/search */
+}
+
+/* Project card container - rounded, slightly lifted look */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #D9D9D9;
+    padding: 12px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05); /* subtle lift */
+    border: 1px solid #ddd;
+    position: relative;
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+/* Fun hover effect to lift card slightly */
+.project-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Project preview image */
+.project-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* Project title text inside the card */
+.project-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 6px 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Level badge (Beginner, Intermediate, Advanced) top corner */
+.level-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: orange;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Learn more button inside project card */
+.learn-btn {
+    background-color: #0da44b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%; /* full width for neatness */
+}
+
+/* Button hover - slight color darken */
+.learn-btn:hover {
+    background-color: #08823a;
+}
+
+/* ========== PROMO BANNER (JOHNSTONE'S) ========== */
+/* Promotional banner section - big, centered */
+.promo-banner {
+    background-color: #003087;
+    padding: 12px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    margin: 25px 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Promo banner image */
+.promo-banner img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* Promo banner paragraph text */
+.promo-banner p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* ========== SUSTAINABILITY SECTION ========== */
+/* Soft highlight block for sustainability */
+.sustainability-section {
+    padding: 20px;
+    margin: 20px 0;
+    background: #f0f0f0;
+    border-radius: 20px;
+}
+
+/* Highlighted text inside sustainability section */
+.sustainability-section .highlight-s {
+    color: #FFA500;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* ========== SAFETY SECTION ========== */
+/* Safety section block - yellowish background */
+.safety-section {
+    padding: 20px;
+    margin: 20px 0;
+    background: #fff8e1;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* Highlight text inside safety section */
+.safety-section .highlight-s {
+    color: #FFA500;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Safety guideline tags */
+.safety-section .guidelines {
+    background: #FFD700;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+/* ========== CONTACT SECTION ========== */
+/* Contact us section at the bottom */
+.contact-section {
+    margin: -20px 0 0 0; /* Pulls it closer up */
+    padding: 20px;
+    background-color: #82D2C5;
+    text-align: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    z-index: 10;
+    position: relative;
+}
+
+/* Contact section heading */
+.contact-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Contact form layout */
+.contact-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input fields and textarea */
+.contact-section input,
+.contact-section textarea {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Contact form submit button */
+.contact-section button {
+    padding: 10px;
+    background-color: #007d84;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ========== FOOTER SECTION ========== */
+/* Footer image banner */
+.footer-banner {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* Footer banner image */
+.footer-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Footer informational text */
+.footer-info {
+    background-color: #82D2C5;
+    padding: 20px;
+    text-align: left;
+}
+
+/* Footer text paragraphs */
+.footer-info p {
+    margin: 10px 0;
+    font-size: 16px;
+    color: #333;
+}
+
+
+/* ========== STEP IMAGES ========== */
+/* Images for project steps (centered, slightly rounded) */
+.step-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 10px;
+}
+
+/* ========== PROJECT INTRO PAGE ========== */
+/* Padding around the project intro page */
+.project-intro {
+    padding: 20px;
+}
+
+/* Title heading at the top of project intro */
+.project-intro h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Big image for project intro page */
+.project-intro img.project-image {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Project intro description text */
+.project-intro p {
+    font-size: 14px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+/* Subheadings for materials/tools etc */
+.project-intro h3 {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #007d84;
+}
+
+/* Material/tool lists inside project intro */
+.project-intro ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* List items for materials/tools */
+.project-intro ul li {
+    background-color: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    font-size: 14px;
+}
+
+/* Highlight safety guidelines specially */
+.project-intro .safety-guidelines li {
+    background-color: #fff8e1;
+    border-left: 5px solid #FFA500;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+/* Big green start project button */
+.project-intro button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #0da44b;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Darker green when hovering start button */
+.project-intro button:hover {
+    background-color: #08823a;
+}
+
+/* ========== SMART STATUS BANNER ========== */
+/* Smart status section showing stars or points */
+.smart-status {
+    background-color: #FFA500;
+    padding: 20px;
+    margin: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Table inside smart status */
+.smart-status table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Table cells */
+.smart-status td {
+    padding: 10px;
+    border: 1px solid white;
+}
+
+/* ========== PROFILE PAGE ========== */
+/* Main profile section wrapper */
+.profile-section {
+    padding: 20px;
+    margin: 20px 10px;
+}
+
+/* Links or progress bubbles inside profile */
+.profile-links p,
+.smartplay-progress p {
+    background: #f0f0f0;
+    padding: 8px 12px;
+    margin: 5px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* SmartPlay progress card inside profile */
+.smartplay-progress {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 12px;
+}
+
+/* Banner that appears when user finishes a project */
+.completion-banner {
+    background-color: #0da44b;
+    color: white;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* ========== POPUP STYLE (for completion alerts) ========== */
+/* Fullscreen overlay for popups */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Inner content box inside popup */
+.popup-content {
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Popup heading */
+.popup-content h2 {
+    margin-bottom: 10px;
+}
+
+/* Popup button */
+.popup-content button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #0da44b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ========== FILTER BAR (scrollable categories) ========== */
+/* Horizontally scrolling filter bar */
+.filter-bar {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar on mobile */
+.filter-bar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Filter button styles */
+.filter-button {
+    flex: 0 0 auto;
+    background-color: #ff7f00;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+}
+
+/* Filter button hover color */
+.filter-button:hover {
+    background-color: #e66e00;
+}
+
+/* ========== PROJECT DIFFICULTY BADGES ========== */
+/* Floating difficulty badge (e.g., Beginner, Advanced) */
+.difficulty-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+}
+
+/* Badge color for beginner */
+.difficulty-badge.beginner {
+    background-color: orange;
+}
+
+/* Badge color for intermediate */
+.difficulty-badge.intermediate {
+    background-color: #FF9A00;
+}
+
+/* Badge color for advanced */
+.difficulty-badge.advanced {
+    background-color: #C0392B;
+}
+
+/* Lock effect for projects users haven't unlocked yet */
+.locked-card {
+    position: relative;
+    filter: grayscale(100%) brightness(85%);
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* ========== SMARTPLAY CHALLENGE CARDS ========== */
+/* Main scrollable container for smartplay */
+.scrollable-content {
+    padding: 0 16px;
+    max-width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Reward bar showing stars or progress */
+.smartplay-reward-bar {
+    display: flex;
+    justify-content: space-between;
+    background-color: #007d84;
+    color: white;
+    padding: 10px 16px;
+    margin: 20px 10px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Card layout for each challenge */
+.smartplay-card {
+    background-color: #f4f4f4;
+    border-radius: 20px;
+    padding: 10px;
+    margin: 15px 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Challenge image wrapper */
+.challenge-image-wrapper {
+    position: relative;
+}
+
+/* Challenge image itself */
+.challenge-image-wrapper img {
+    width: 100%;
+    border-radius: 20px;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Label showing challenge level */
+.level-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: orange;
+    color: white;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+/* Text showing availability of the challenge */
+.availability {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    color: white;
+    font-size: 13px;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* Section under image showing title + button */
+.challenge-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+/* Title of challenge */
+.challenge-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Preview/start challenge button */
+.preview-button {
+    background-color: #0da44b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ========== STEP LIST (inside challenges/projects) ========== */
+/* No bullet points for steps */
+.step-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Each step list item */
+.step-list li {
+    background-color: #f9f9f9;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Step image inside each step */
+.step-image {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Labels and checkboxes */
+.step-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+    gap: 6px;
+    color: #333;
+    margin-top: 10px;
+}
+
+/* Checkbox for marking step complete */
+.step-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #007d84;
+    cursor: pointer;
+}
+
+/* Full-width action buttons */
+.full-width-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #007d84;
+    color: white;
+    font-weight: bold;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover effect for main buttons */
+.full-width-button:hover {
+    background-color: #ff7f00;
+}
+
+/* Secondary buttons like reset */
+.secondary-button {
+    background-color: #888;
+    color: white;
+}
+
+.secondary-button:hover {
+    background-color: #555;
+}

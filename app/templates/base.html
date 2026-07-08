@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% if title %}
+        <title>{{ title }} - SmartStart</title>
+    {% else %}
+        <title>SmartStart</title>
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="phone-frame">
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+        <span>10:15</span>
+        <img src="{{ url_for('static', filename='icons/battery.png') }}" alt="Battery" class="status-icon">
+    </div>
+
+    <!-- Header -->
+    {% if current_user.is_authenticated %}
+        <div class="header">
+            <span>Hello, {{ current_user.username }}!</span>
+            <div class="profile-dropdown">
+                <img src="{{ url_for('static', filename='icons/profile.png') }}" alt="Profile" class="profile-icon">
+                <div class="dropdown-content">
+                    <a href="{{ url_for('user', username=current_user.username) }}">Profile</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="header" style="justify-content: flex-end; padding: 16px;">
+            <a href="{{ url_for('login') }}">
+                <img src="{{ url_for('static', filename='icons/profile.png') }}" alt="Login" class="profile-icon">
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Navbar for Authenticated Users Only -->
+    {% if current_user.is_authenticated %}
+        <div class="navbar">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='icons/home.svg') }}" alt="Home" class="nav-icon">
+                <span>Home</span>
+            </a>
+            <a href="{{ url_for('projects') }}">
+                <img src="{{ url_for('static', filename='icons/projects.png') }}" alt="Projects" class="nav-icon">
+                <span>Projects</span>
+            </a>
+            <a href="{{ url_for('shop') }}">
+                <img src="{{ url_for('static', filename='icons/shop.png') }}" alt="Shop" class="nav-icon">
+                <span>Shop</span>
+            </a>
+            <a href="{{ url_for('smartplay') }}">
+                <img src="{{ url_for('static', filename='icons/smartplay.png') }}" alt="Smart Play" class="nav-icon">
+                <span>Smart Play</span>
+            </a>
+            <a href="{{ url_for('info') }}">
+                <img src="{{ url_for('static', filename='icons/info.svg') }}" alt="Info" class="nav-icon">
+                <span>Info</span>
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Content block -->
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>

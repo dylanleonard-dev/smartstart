@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Search Bar -->
+<div class="search-bar">
+    <img src="{{ url_for('static', filename='icons/search.png') }}" alt="Search Icon" class="search-icon">
+    <input type="text" placeholder="Search">
+    <img src="{{ url_for('static', filename='icons/filter.png') }}" alt="Filter Icon" class="filter-icon">
+</div>
+
+<!-- Projects Section -->
+<h2 class="section-title">Looking to Challenge Yourself?</h2>
+<div class="projects-grid">
+    {% for project in projects %}
+    <div class="project-card">
+        <div class="level-badge">{{ project.level }}</div>
+        <img src="{{ url_for('static', filename='images/' + project.image) }}" alt="{{ project.title }}" class="project-image">
+        <h3 class="project-title">{{ project.title }}</h3>
+        <button class="learn-btn">Learn</button>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Johnstone's Promo Banner for future advertisement focus  -->
+<div class="promo-banner">
+    <img src="{{ url_for('static', filename='images/johnstones.png') }}" alt="Johnstones Banner">
+    <p>Get 10% Brushes at Johnstone's Decorating Centre when you complete <strong>"Sanding your wall"</strong> Beginner.</p>
+</div>
+
+<!-- Sustainability Section -->
+<div class="sustainability-section">
+    <h2><span class="highlight-s">S</span>ustainability</h2>
+    <p>We care about your home and our planet. SmartStart is committed to promoting sustainable practices that help you make eco-friendly choices in every project.</p><br> 
+    <p><strong>Energy-Saving Tips:</strong> Learn how to improve your home's energy efficiency.</p><br>
+    <p><strong>Water Conservation Projects:</strong> Explore DIY ideas like rainwater harvesting and efficient irrigation systems.</p><br>
+    <p><strong>Waste Reduction:</strong> Follow our guides on reusing, recycling, and upcycling materials.</p><br>
+</div>
+
+<!-- Safety Guidelines -->
+<div class="safety-section">
+    <h2><span class="highlight-s">S</span>afety <span class="guidelines">Guidelines</span></h2>
+    <p>1. Protective Gear: Always wear safety goggles, gloves and or dust mask when working with haazardous materials or dangerous tools</p><br>
+    <p>2. Follow step-by-step instructions carefully.</p><br>
+    <p>3. Keep your workspace organized and hazard-free.</p><br>
+    <p>4. Fire Precautions: Ensure workspace is free of flammable materials</p><br>
+    <p>5. Child & Pet Safety: Keep tools, materials and any unfinished projects safely away from the reach of chidlren and pets</p><br>
+    <p>6. Consult professionals if unsure about complex tasks.</p>
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

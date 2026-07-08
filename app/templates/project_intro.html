@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="project-intro">
+ <!-- Show the project's title seen on the project card again -->
+    <h2>{{ project.title }}</h2>
+     <!-- Display the main image for this project -->
+    <img src="{{ url_for('static', filename='images/' + project.image) }}" alt="{{ project.title }}" class="project-image">
+ <!-- Short description/summary of what this project is about -->
+    <p>{{ project.description }}</p>
+
+    <!-- Category label whether that is Painting, etc.) -->
+    <p><strong>Category:</strong> {{ project.category }}</p>
+
+      <!-- Time estimate to give users an idea of how long it will take and for updating Status -->
+    <p><strong>Estimated Time:</strong> {{ project.time_estimate }}</p>
+
+
+     <!-- ===== Materials List ===== -->
+    <h3>Materials Needed:</h3>
+    <ul>
+        {% for material in project.materials %}
+         <!-- Only show the quantity if it's actually specified -->
+        <li>{{ material.name }}{% if material.quantity %} ({{ material.quantity }}){% endif %}</li>
+        {% endfor %}
+    </ul>
+ <!-- ===== Tools List ===== -->
+    <h3>Tools Required:</h3>
+    <ul>
+        {% for tool in project.tools %}
+        <li>{{ tool.name }}</li>
+        {% endfor %}
+    </ul>
+ <!-- ===== Safety Guidelines ===== -->
+    <h3>Safety Guidelines:</h3>
+    <ul class="safety-guidelines">
+        {% for guide in project.safety_guidelines %}
+        <li>{{ guide.description }}</li>
+        {% endfor %}
+    </ul>
+  <!-- Button to start the project – this routes the user to the step-by-step page -->
+    <form action="{{ url_for('project_detail', project_id=project.id) }}">
+        <button type="submit">Start Project</button>
+    </form>
+
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+
+{% endblock %}

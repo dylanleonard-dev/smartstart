@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-page">
+    <img src="{{ url_for('static', filename='images/Logo.jpg') }}" alt="SmartStart Logo" class="logo-center">
+    <h2 class="auth-heading">Sign Up Here</h2>
+
+    <form action="" method="post" class="auth-form">
+        {{ form.hidden_tag() }}
+
+        <div class="input-group">
+            {{ form.username.label }}
+            {{ form.username(class="input-field") }}
+            {% for error in form.username.errors %}
+                <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="input-group">
+            {{ form.email.label }}
+            {{ form.email(class="input-field") }}
+            {% for error in form.email.errors %}
+                <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="input-group">
+            {{ form.password.label }}
+            {{ form.password(class="input-field") }}
+            {% for error in form.password.errors %}
+                <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="input-group">
+            {{ form.password2.label }}
+            {{ form.password2(class="input-field") }}
+            {% for error in form.password2.errors %}
+                <span class="form-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class="form-button") }}
+    </form>
+</div>
+<!-- Footer Banner (reused from landing) -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+{% endblock %}

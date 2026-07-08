@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-section">
+    <!-- 🔍 Search Bar -->
+    <div class="search-bar">
+        <img src="{{ url_for('static', filename='icons/search.png') }}" alt="Search Icon" class="search-icon">
+        <input type="text" placeholder="Search">
+        <img src="{{ url_for('static', filename='icons/filter.png') }}" alt="Filter Icon" class="filter-icon">
+    </div>
+
+    <!-- Projects Section Title -->
+    <h3 class="section-title">Projects</h3>
+
+    <!-- Scrollable Filter Bar -->
+    <div class="filter-bar">
+        <a class="filter-button" href="{{ url_for('projects') }}">All</a>
+        <a class="filter-button" href="{{ url_for('projects', category='Gardening') }}">Gardening</a>
+        <a class="filter-button" href="{{ url_for('projects', category='Home Aesthetics') }}">Home Aesthetics</a>
+        <a class="filter-button" href="{{ url_for('projects', category='Family') }}">Family</a>
+        <a class="filter-button" href="{{ url_for('projects', category='Sustainable Living') }}">Sustainable Living</a>
+        <a class="filter-button" href="{{ url_for('projects', category='Home Maintenance') }}">Home Maintenance</a>
+    </div>
+
+   <!-- Projects Grid -->
+<!-- Firstly look through each project backend, then check current user has any progress. -->
+ <!--Next Get the users points or default to 0 if there wasnt any, based on their points decide if project should be locked or not) -->
+<div class="projects-grid">
+    {% for project in projects %}
+        {% set has_status = current_user.smart_status is not none %}
+        {% set user_points = current_user.smart_status.points if current_user.smart_status else 0 %}
+    {% set is_locked = (
+        (project.difficulty == 'Intermediate' and user_points < 8) or
+        (project.difficulty == 'Advanced' and user_points < 12)
+    ) %}
+        
+
+
+ <!-- ===== Individual Project Card ===== -->
+        <div class="project-card {% if is_locked %}locked-card{% endif %}">
+            <!-- Show difficulty level as a badge (e.g. Beginner / Intermediate / Advanced) -->
+            <div class="level-badge">{{ project.difficulty }}</div>
+
+            <!-- IF the project is locked, show a transparent lock overlay -->
+            {% if is_locked %}
+            <div class="lock-overlay">
+                <img src="{{ url_for('static', filename='icons/lock.png') }}" alt="Locked" class="lock-icon">
+            </div>
+            {% endif %}
+
+            <img src="{{ url_for('static', filename='images/' + project.image) }}" alt="{{ project.title }}" class="project-image">
+            <h3 class="project-title">{{ project.title }}</h3>
+
+            <!-- IF it's unlocked, show a "Learn" button that links to the project intro -->
+            {% if not is_locked %}
+            <a href="{{ url_for('project_intro', project_id=project.id) }}">
+                <button class="learn-btn">Learn</button>
+            </a>
+            <!-- IF it's locked, disable the button visually and functionally -->
+            {% else %}
+            <button class="learn-btn locked-btn" disabled>Locked</button>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

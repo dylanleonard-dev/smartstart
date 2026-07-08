@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<!-- Shop Placeholder Section -->
+<div class="project-intro locked-shop">
+    <h2>Rewards Coming Soon</h2>
+    <p>Collect <strong>6 more ⭐</strong> to unlock your next reward!</p>
+    <p>Track your progress through completting SmartPlay challenges</p>
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

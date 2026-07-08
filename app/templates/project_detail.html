@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ project.title }}</h2>
+<p>{{ project.description }}</p>
+<p><strong>Estimated Time:</strong> {{ project.time_estimate }} hours</p>
+
+<!-- keeping showing a banner if the project is already completed, shows whether project eneds reset or not also user confidence -->
+{% if is_completed %}
+    <div class="completion-banner">
+        🎉 This project has been completed!
+    </div>
+{% endif %}
+
+<h3>Steps</h3>
+<form method="POST" action="{{ url_for('update_progress', project_id=project.id) }}">
+    <ol class="step-list">
+        <!-- Form to update user's step progress -->
+        {% for step in project.steps %}
+        <li>
+            {% if step.image %}
+            <img src="{{ url_for('static', filename='images/' + step.image) }}" alt="Step {{ step.step_number }}" class="step-image">
+            {% endif %}
+            
+            <label class="step-label">
+                Step {{ step.step_number }}: {{ step.description }}
+
+                <!-- Checkbox: Checked if user has reached this step, disabled if project completed -->
+                <input type="checkbox" class="step-checkbox" name="completed_steps" value="{{ step.step_number }}"
+                    {% if step.step_number <= current_progress %}checked{% endif %}
+                    {% if is_completed %}disabled{% endif %}>
+            </label>
+        </li>
+        {% endfor %}
+    </ol>
+
+    {% if not is_completed %}
+        <button type="submit" class="full-width-button">Save Progress</button>
+    {% endif %}
+</form>
+
+{% if not is_completed %}
+<form method="POST" action="{{ url_for('complete_project', project_id=project.id) }}">
+    <button type="submit" class="full-width-button">Complete Project</button>
+</form>
+{% endif %}
+
+{% if is_completed %}
+<form method="POST" action="{{ url_for('reset_project_steps', project_id=project.id) }}">
+    <button type="submit" class="full-width-button secondary-button">Redo Project</button>
+</form>
+{% endif %}
+
+{% if just_completed %}
+    <div class="completion-banner">
+        🎉 You’ve earned 2 points by completing this project again!
+    </div>
+{% endif %}
+
+<!-- Footer Banner -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit" class="btn-action">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

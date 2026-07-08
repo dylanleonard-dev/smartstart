@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ user.username }}'s Profile</h2>
+
+<div class="profile-section">
+    <h3>My Profile</h3>
+    <div class="profile-links">
+        <p><a href="{{ url_for('edit_profile') }}">➕ Name & Username</a></p>
+        <p>➕ Profile Image</p>
+        <p>➕ Account Settings</p>
+    </div>
+
+    <div class="smart-status">
+        <h3>DIY SmartStart Status</h3>
+        <table>
+            <tr>
+                <td>Current User Level</td>
+                <td>{{ smart_status.level if smart_status else 'Beginner' }}</td>
+            </tr>
+            <tr>
+                <td>Total Points</td>
+                <td>{{ smart_status.points if smart_status else 0 }}</td>
+            </tr>
+            <tr>
+                <td>Hours Spent</td>
+                <td>{{ smart_status.hours_spent if smart_status else 0 }}h</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

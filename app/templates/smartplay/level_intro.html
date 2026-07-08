@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Container for the main project intro section -->
+<div class="project-intro">
+
+    <!-- Stage title from the database (e.g. “Paint a Wall Like a Pro”) -->
+    <h2>{{ stage.title }}</h2>
+
+    <!-- Show a main header image related to the stage -->
+    <img src="{{ url_for('static', filename='images/' + stage.image) }}" class="project-image">
+
+    <!-- Display a description or intro paragraph for the stage -->
+    <p>{{ stage.description }}</p>
+
+    <!-- List of materials the user needs, e.g. "Paint (2L)" -->
+    <h3>Materials Needed:</h3>
+    <ul>
+        {% for material in stage.materials %}
+        <li>{{ material.name }}{% if material.quantity %} ({{ material.quantity }}){% endif %}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- List of tools required for the task, like "Paintbrush", "Screwdriver" etc. -->
+    <h3>Tools Required:</h3>
+    <ul>
+        {% for tool in stage.tools %}
+        <li>{{ tool.name }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Display the safety tips the user should be aware of -->
+    <h3>Safety Guidelines:</h3>
+    <ul class="safety-guidelines">
+        {% for guide in stage.safety_guidelines %}
+        <li>{{ guide.description }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Button to begin the stage/challenge – sends the user to the detailed stage steps -->
+    <form action="{{ url_for('smartplay_stage_detail', challenge_id=stage.challenge_id, level=stage.level) }}">
+        <button type="submit">Start Challenge</button>
+    </form>
+
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

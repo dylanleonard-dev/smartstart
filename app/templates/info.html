@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Section Title -->
+<div class="project-intro">
+    <h2>About SmartStart</h2>
+
+    <p><strong>SmartStart</strong> is your personal DIY companion designed to help new homeowners and families learn practical skills in a simple, fun, and safe way.</p>
+
+    <p>Explore beginner and intermediate projects across gardening, home improvements, and sustainable living. Earn points as you complete tasks and unlock new challenges!</p>
+
+    <p>We believe in making learning hands-on, collaborative, and rewarding. Whether you're building your first raised bed or upgrading furniture, SmartStart guides you step by step.</p>
+
+    <p> Built with Inspiration, designed to grow with you.</p>
+</div>
+
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

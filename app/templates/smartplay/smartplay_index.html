@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Rewards Bar -->
+<div class="smartplay-reward-bar">
+    <span>Your Stars: ⭐ {{ stars }}</span>
+    <span>Check Out Reward Shop ⭐</span>
+</div>
+
+<!-- Weekly Challenge Card -->
+<div class="smartplay-card">
+    <div class="challenge-image-wrapper">
+        <img src="{{ url_for('static', filename='images/' + challenge.stages[0].image) }}" class="project-image">
+        <div class="level-label">Beginner lvl 1</div>
+    </div>
+    <div class="challenge-info">
+        <p class="challenge-title">{{ challenge.title }}</p>
+        <a href="{{ url_for('smartplay_intro', challenge_id=challenge.id) }}">
+            <button class="preview-button">Preview</button>
+        </a>
+    </div>
+</div>
+<!-- Footer Design Image -->
+<div class="footer-banner">
+    <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+</div>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="submit">Contact</button>
+    </form>
+</section>
+
+<!-- Footer Info Section -->
+<footer class="footer-info">
+    <p>✔️ Our Mission</p>
+    <p>✔️ Education</p>
+    <p>✔️ Eco Benefits</p>
+    <p>✔️ Safety First</p>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing-wrapper">
+    <div class="landing-page">
+        <h2 class="landing-title">SmartStart</h2>
+        <p class="subtitle">Welcome to SmartStart, Your Home DIY Assistant.<br>Please Login to Begin</p>
+
+        <img src="{{ url_for('static', filename='images/Logo.jpg') }}" alt="SmartStart Logo" class="logo-center">
+
+        <a href="{{ url_for('login') }}" class="cta-button">Login/Sign Up</a>
+    </div>
+
+    <div class="footer-banner">
+        <img src="{{ url_for('static', filename='images/footer-bg.png') }}" alt="Footer Design">
+    </div>
+</div>
+{% endblock %}
